@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata Lexie — Dark Elegant</title>
+
+  <!-- font & style -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- CANVAS untuk bintang (di belakang) -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Navbar -->
+  <header class="nav glass">
+    <div class="brand">💫 Lexie</div>
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+
+    <!-- Kontrol musik kecil di header -->
+    <div class="music-controls">
+      <button id="music-toggle" aria-label="Play/Pause musik">▶️</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HOME -->
+    <section id="home" class="section reveal">
+      <div class="card glass">
+        <img src="foto-profil.jpg" alt="Foto Lexie" class="profile" />
+        <h1>Hai, aku <span>Lexie</span></h1>
+        <p class="lead">Pelajar & pencinta desain — suka estetika elegan dan langit malam ✨</p>
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Kenal lebih dekat</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <div class="card glass">
+        <h2>Tentang Saya</h2>
+        <p>Aku suka memadukan kreativitas dan logika — desain, fotografi, dan penulisan adalah hal yang kusuka.</p>
+        <ul>
+          <li><strong>Tanggal Lahir:</strong> 5 Oktober</li>
+          <li><strong>Hobi:</strong> Desain, Fotografi</li>
+          <li><strong>Motto:</strong> "Be your own kind of beautiful."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section reveal">
+      <div class="card glass">
+        <h2>Galeri Foto</h2>
+        <div class="grid">
+          <div class="photo"><img src="foto1.jpg" alt="foto1"></div>
+          <div class="photo"><img src="foto2.jpg" alt="foto2"></div>
+          <div class="photo"><img src="foto3.jpg" alt="foto3"></div>
+          <div class="photo"><img src="foto4.jpg" alt="foto4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section reveal">
+      <div class="card glass">
+        <h2>Kirim Pesan (Anonim → Lexie)</h2>
+        <p>Pengirim akan muncul sebagai "Anonymous" jika memakai layanan EmailJS. Jika belum dikonfig, akan terbuka aplikasi email (mailto).</p>
+
+        <!-- Form pesan anonim -->
+        <form id="anon-form">
+          <input type="text" name="subject" placeholder="Judul (opsional)" />
+          <textarea name="message" placeholder="Tulis pesanmu..." required></textarea>
+          <div class="form-actions">
+            <button type="submit">Kirim Anonim</button>
+            <button type="button" id="mailto-fallback">Buka Email (fallback)</button>
+          </div>
+          <p id="status" class="status"></p>
+        </form>
+
+        <small>Catatan: untuk kirim 100% anonim tanpa membuka email client, kamu perlu mendaftar & mengisi konfigurasi EmailJS (cara singkat ada di komentar kode).</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Lexie · Dark Elegant</p>
+  </footer>
+
+  <!-- Musik: letakkan file 'instrumental.mp3' di folder yang sama atau ganti path -->
+  <audio id="bg-music" src="instrumental.mp3" loop preload="auto"></audio>
+
+  <!-- Library ScrollReveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <!-- Optional EmailJS (only if you set it up) -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script> -->
+
+  <!-- Script utama -->
+  <script src="script.js"></script>
+</body>
+</html>
